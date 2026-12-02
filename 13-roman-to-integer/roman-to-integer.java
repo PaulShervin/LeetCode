@@ -11,16 +11,14 @@ class Solution {
         int sum=0;
         for(int i=0;i<s.length()-1;i++)
         {
-            char ch=s.charAt(i);
-            if(map.get(ch)<map.get(s.charAt(i+1)))
+            if(map.get(s.charAt(i))<map.get(s.charAt(i+1)))
             {
-                sum-=map.get(ch);
+                sum-=map.get(s.charAt(i));
             }
             else{
-                sum+=map.get(ch);
+                sum+=map.get(s.charAt(i));
             }
         }
         return sum+map.get(s.charAt(s.length()-1));
-
     }
 }
