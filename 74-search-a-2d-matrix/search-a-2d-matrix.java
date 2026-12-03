@@ -1,19 +1,21 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        int row=0;
-        int col=matrix[0].length-1;
-        while(row<matrix.length && col>=0)
-        {
-            if(matrix[row][col]==target)
-            {
+        int row=matrix.length;
+        int cols=matrix[0].length;
+        int left=0;
+        int right=row*cols-1;
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            int mid_val=matrix[mid/cols][mid%cols];
+            if(mid_val==target){
                 return true;
             }
-            else if(matrix[row][col]>target)
+            if(mid_val<target)
             {
-                col--;
+                left=mid+1;
             }
             else{
-                row++;
+                right=mid-1;
             }
         }
         return false;
