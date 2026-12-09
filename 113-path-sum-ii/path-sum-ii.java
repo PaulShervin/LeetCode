@@ -16,22 +16,18 @@
 class Solution {
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
         List<List<Integer>> list=new ArrayList<>();
-        find(root,targetSum,new ArrayList<>(),list);
-        return list;
-    }
-    public void find(TreeNode root,int sum,List<Integer> list,List<List<Integer>> arr){
         if(root==null){
-            return;
+            return list;
         }
-        list.add(root.val);
-        if(root.left ==null && root.right==null && sum==root.val){
-            arr.add(new ArrayList<>(list));
+        if(root.left== null && root.right==null && targetSum==root.val){
+            list.add(new ArrayList<>(Arrays.asList(root.val)));
+            return list;
         }
-        else{
-            find(root.left,sum-root.val,list,arr);
-            find(root.right,sum-root.val,list,arr);
+        list.addAll(pathSum(root.left,targetSum-root.val));
+        list.addAll(pathSum(root.right,targetSum-root.val));
+        for(List<Integer> path:list){
+            path.add(0,root.val);
         }
-        list.remove(list.size()-1);
-
+        return list;
     }
 }
