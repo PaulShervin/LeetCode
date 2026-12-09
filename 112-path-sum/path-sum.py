@@ -6,9 +6,9 @@
 #         self.right = right
 class Solution:
     def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
-        if(root is None):
+        if root is None:
             return False
-        if(root.left is None and root.right is None):
+        if root.left is None and root.right is None:
             return targetSum==root.val
         left=self.hasPathSum(root.left,targetSum-root.val)
         right=self.hasPathSum(root.right,targetSum-root.val)
